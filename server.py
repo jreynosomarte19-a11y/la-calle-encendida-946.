@@ -19,7 +19,7 @@ from urllib.parse import unquote
 MUSIC_DIR = "/music"
 CONTENT_FILE = "/data/content.json"
 PANEL_USER = os.environ.get("PANEL_USER", "admin")
-PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "")
+PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "calleencendida946 ")
 MAX_UPLOAD = 60 * 1024 * 1024  # 60 MB por archivo
 DEFAULT_CONTENT = {"ads": [], "promos": []}
 
