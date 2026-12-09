@@ -1,0 +1,28 @@
+LA CALLE ENCENDIDA 94.6 — WEB PREPARADA PARA AUTODJ AZURACAST
+
+ARCHIVOS
+- index.html: página web de la emisora, con reproductor conectado al conector AzuraCast.
+- azuracast-config.js: aquí se pegan las dos direcciones públicas reales de la emisora.
+- azuracast-integration.js: conecta el reproductor y los metadatos Now Playing.
+
+QUÉ FALTA PARA QUE SUENE DE VERDAD
+Esta página está preparada, pero todavía NO está conectada a una emisora activa porque no existe un VPS/AzuraCast instalado ni se han creado las URLs reales.
+
+PASOS
+1. Contrata un VPS Ubuntu LTS con recursos suficientes (recomendado 4 vCPU, 4 GB RAM, 40 GB SSD o más).
+2. Instala AzuraCast siguiendo su documentación oficial:
+   https://www.azuracast.com/docs/getting-started/installation/
+3. En AzuraCast crea la estación: La Calle Encendida 94.6.
+4. Activa AutoDJ, crea una lista de reproducción y sube allí los MP3.
+5. Copia la URL pública del mount point MP3 y la URL Now Playing API.
+6. Abre azuracast-config.js y sustituye:
+   - PEGA_AQUI_LA_URL_PUBLICA_DEL_STREAM
+   - PEGA_AQUI_LA_URL_PUBLICA_DE_NOW_PLAYING
+7. Sube los TRES archivos juntos a la raíz de tu página web (por ejemplo, el repositorio de GitHub Pages).
+
+IMPORTANTE
+- Cerrar la página del administrador o apagar tu PC no detiene el AutoDJ del VPS.
+- Si un oyente cierra su pestaña, su reproducción individual se detiene; la emisora sigue transmitiendo para los demás.
+- Los MP3 que estaban guardados en IndexedDB del navegador no se migran automáticamente. Súbelos a la biblioteca de AzuraCast.
+- El login y la gestión de anuncios/promociones que ya existían en la página son del lado del navegador; no son un panel seguro de servidor. Para proteger administración real se necesita backend/autenticación.
+- No pongas contraseñas ni API keys privadas en JavaScript público.

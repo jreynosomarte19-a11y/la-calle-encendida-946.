@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Calle Encendida 94.6</title>
+<meta name="claude:search" content="Sitio web de la emisora de radio La Calle Encendida 94.6 con reproductor de canciones MP3, espacio de publicidad, promociones y panel de administración protegido con login.">
+<style>
+:root{--bg:#0d0d10;--panel:#17171c;--panel2:#1f1f26;--line:#2a2a33;--text:#f2f2f5;--muted:#9a9aa8;--fire:#ff5a1f;--fire2:#ffb000;--ok:#2ecc71;--danger:#e74c3c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-top:env(safe-area-inset-top,0px)}
+a{color:var(--fire2)}
+h1,h2,h3{margin:0 0 .5em;line-height:1.2}
+h2{font-size:26px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--fire);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.muted{color:var(--muted)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,13,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text);white-space:nowrap}
+.badge{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#111;font-weight:900;padding:6px 9px;border-radius:8px;font-size:15px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a.link{color:var(--muted);text-decoration:none;padding:6px 10px;font-size:14px;border-radius:8px}
+nav a.link:hover{color:var(--text);background:var(--panel)}
+/* buttons & forms */
+.btn{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#111;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.round{width:52px;height:52px;padding:0;border-radius:50%;font-size:18px;display:grid;place-items:center}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;margin:4px 0 12px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--fire);border-color:transparent}
+label{font-size:13px;color:var(--muted);display:block}
+/* hero & player */
+.hero{padding:56px 0 40px;background:radial-gradient(900px 400px at 80% -10%,rgba(255,90,31,.25),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 0 rgba(255,90,31,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.7)}70%{box-shadow:0 0 0 12px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.cover{aspect-ratio:1/1;max-width:260px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--bg) 0 22%,var(--fire) 23% 26%,var(--panel2) 27% 60%,#000 61%);display:grid;place-items:center;font-weight:900;font-size:44px;border:6px solid var(--panel2)}
+.cover.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now{text-align:center;min-height:52px;margin-bottom:12px}
+.now strong{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0}
+.controls .btn.ghost{padding:10px 14px}
+.timeline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.timeline input[type=range]{margin:0;accent-color:var(--fire)}
+.vol{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+.vol input{margin:0;accent-color:var(--fire)}
+/* lists */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.track{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.track:hover{background:var(--panel)}
+.track.on{background:var(--panel2);border-color:var(--fire)}
+.track .n{width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.track .t{flex:1;min-width:0}
+.track .t strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .d{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);text-align:center;padding:30px;border:1px dashed var(--line);border-radius:14px}
+.promo{border-top:3px solid var(--fire)}
+.promo .date{color:var(--fire2);font-size:13px;font-weight:700}
+.ad{border-radius:16px;padding:26px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:#111;font-weight:600}
+.ad h3{font-size:22px;color:#111}
+.ad a{color:#111;font-weight:800;text-decoration:underline}
+.sched td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sched td:first-child{color:var(--fire2);font-weight:700;white-space:nowrap;width:130px}
+/* admin */
+#admin{display:none}
+#admin.show{display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on{color:var(--text);border-color:var(--fire)}
+.pane{display:none}
+.pane.on{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .info{min-width:0;flex:1}
+.row .info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal.show{display:flex}
+.modal .card{width:100%;max-width:380px}
+.err{color:var(--danger);font-size:13px;min-height:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--fire);padding:12px 18px;border-radius:12px;z-index:60;display:none;font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}nav a.link{display:none}nav a.link.keep{display:inline}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><span class="badge">94.6</span> La Calle Encendida</a>
+    <nav>
+      <a class="link" href="#programa">Música</a>
+      <a class="link" href="#promociones">Promociones</a>
+      <a class="link" href="#publicidad">Publicidad</a>
+      <a class="link" href="#contacto">Contacto</a>
+      <a class="link keep" id="navAdmin" href="#admin" style="display:none">Panel</a>
+      <a class="btn small ghost" href="tel:+18492501611">📞 849-250-1611</a>
+      <button class="btn small" id="authBtn">Admin</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div id="inicio" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="live"><span class="dot"></span> EN VIVO · 94.6 FM</div>
+      <h1>La calle <span>encendida</span> con la mejor música</h1>
+      <p class="muted" style="font-size:18px">Tu emisora urbana: música sin parar, noticias de la calle, promociones y los mejores artistas de la semana.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn" href="#programa">Escuchar ahora</a>
+        <a class="btn ghost" href="#publicidad">Anunciar</a>
+        <a class="btn" href="tel:+18492501611">📞 Pide tu música: 849-250-1611</a>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="cover" id="cover">94.6</div>
+      <div class="now">
+        <span class="eyebrow" id="nowLabel">Reproductor</span>
+        <strong id="nowTitle">Sin canciones cargadas</strong>
+        <span class="muted" id="nowArtist">El administrador puede subir archivos MP3</span>
+      </div>
+      <div class="controls">
+        <button class="btn ghost" id="prevBtn" aria-label="Anterior">⏮</button>
+        <button class="btn round" id="playBtn" aria-label="Reproducir">▶</button>
+        <button class="btn ghost" id="nextBtn" aria-label="Siguiente">⏭</button>
+      </div>
+      <div class="timeline">
+        <span id="tcur">0:00</span>
+        <input type="range" id="bar" min="0" max="100" value="0" step="0.1" aria-label="Progreso">
+        <span id="tdur">0:00</span>
+      </div>
+      <div class="vol">🔈 <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen"> 🔊</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn ghost small" id="djBtn">Auto DJ: apagado</button>
+        <span class="muted" id="djInfo" style="font-size:12px"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="programa">
+  <div class="wrap">
+    <div class="eyebrow">Playlist</div>
+    <h2>Música en rotación</h2>
+    <div class="grid g2">
+      <div class="card" style="padding:10px">
+        <div id="playlist"></div>
+      </div>
+      <div class="card">
+        <h3>Programación semanal</h3>
+        <table class="sched" style="width:100%;border-collapse:collapse">
+          <tr><td>06:00 – 10:00</td><td>Despierta la calle</td></tr>
+          <tr><td>10:00 – 14:00</td><td>Mediodía encendido</td></tr>
+          <tr><td>14:00 – 18:00</td><td>Ritmo urbano</td></tr>
+          <tr><td>18:00 – 22:00</td><td>Tarde de hits</td></tr>
+          <tr><td>22:00 – 02:00</td><td>Noche en la calle</td></tr>
+        </table>
+        <p class="muted" style="font-size:13px;margin-top:14px">Edita estos horarios directamente en el código del sitio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="promociones">
+  <div class="wrap">
+    <div class="eyebrow">Promociones</div>
+    <h2>Concursos y ofertas</h2>
+    <div class="grid g3" id="promoList"></div>
+  </div>
+</section>
+
+<section id="publicidad">
+  <div class="wrap">
+    <div class="eyebrow">Publicidad</div>
+    <h2>Anuncia con nosotros</h2>
+    <p class="muted">Llega a miles de oyentes cada día en 94.6 FM.</p>
+    <div class="grid g3" id="adList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap grid g2">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h2>Escríbenos</h2>
+      <p class="muted">Para publicidad, promociones, dedicatorias o invitados al programa.</p>
+      <p style="font-size:20px;font-weight:800;margin-top:16px">📞 Pide tu música: <a href="tel:+18492501611">849-250-1611</a></p>
+    </div>
+    <form class="card" id="contactForm">
+      <label>Nombre</label><input required id="cName">
+      <label>Correo</label><input type="email" required id="cMail">
+      <label>Mensaje</label><textarea rows="4" required id="cMsg"></textarea>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="wrap">
+    <div class="eyebrow">Panel de administración</div>
+    <h2>Gestión de contenido</h2>
+    <div class="tabs">
+      <button class="tab on" data-tab="songs">Canciones</button>
+      <button class="tab" data-tab="ads">Publicidad</button>
+      <button class="tab" data-tab="promos">Promociones</button>
+    </div>
+
+    <div class="pane on" id="pane-songs">
+      <div class="card">
+        <h3>Biblioteca musical · AutoDJ 24/7</h3>
+        <p class="muted" style="font-size:13px">Las canciones deben subirse desde el panel de AzuraCast. Allí quedan guardadas en el servidor y el AutoDJ las transmite aunque cierres esta página o apagues tu computadora.</p>
+        <p class="muted" style="font-size:13px"><strong>Importante:</strong> este sitio web no guarda la música en el navegador ni sustituye el servidor de streaming. Primero instala AzuraCast y configura las direcciones públicas en <code>azuracast-config.js</code>.</p>
+        <div id="adminSongs"><div class="empty">Biblioteca administrada desde AzuraCast cuando el servidor esté instalado.</div></div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-ads">
+      <div class="grid g2">
+        <form class="card" id="adForm">
+          <h3>Nuevo anuncio</h3>
+          <label>Título</label><input required id="aTitle">
+          <label>Texto</label><textarea rows="3" id="aText"></textarea>
+          <label>Enlace (opcional)</label><input id="aLink" placeholder="https://">
+          <label>Color</label>
+          <select id="aColor"><option value="#ff5a1f">Naranja</option><option value="#ffb000">Dorado</option><option value="#2ecc71">Verde</option><option value="#7dd3fc">Celeste</option></select>
+          <button class="btn" type="submit">Publicar anuncio</button>
+        </form>
+        <div class="card"><h3>Anuncios activos</h3><div id="adAdmin"></div></div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-promos">
+      <div class="grid g2">
+        <form class="card" id="promoForm">
+          <h3>Nueva promoción</h3>
+          <label>Título</label><input required id="pTitle">
+          <label>Descripción</label><textarea rows="3" id="pText"></textarea>
+          <label>Fecha límite</label><input type="date" id="pDate">
+          <button class="btn" type="submit">Crear promoción</button>
+        </form>
+        <div class="card"><h3>Promociones activas</h3><div id="promoAdmin"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> La Calle Encendida 94.6 FM · Todos los derechos reservados</div>
+</footer>
+
+<div class="modal" id="loginModal">
+  <form class="card" id="loginForm">
+    <div class="eyebrow">Acceso restringido</div>
+    <h3>Iniciar sesión</h3>
+    <label>Usuario</label><input id="lUser" autocomplete="username" required>
+    <label>Contraseña</label><input type="password" id="lPass" autocomplete="current-password" required>
+    <div class="err" id="lErr"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn ghost" id="lCancel">Cancelar</button>
+      <button class="btn" type="submit">Entrar</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="unused" style="display:none"></audio>
+
+<script>
+// ---- Configuración de acceso: la contraseña se guarda solo como hash SHA-256 ----
+const ADMIN = { user: "admin", passHash: "76ee7f98da9c07dc7e61245ad35f1595d49a401b4ac77a2f671cea3673242a0e" };
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "cen946:";
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const fmt = t => (!isFinite(t) || t < 0) ? "0:00" : Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2400); };
+
+$("#year").textContent = new Date().getFullYear();
+
+let ads = load("ads", [{ id: uid(), title: "Tu marca aquí", text: "Anuncia en La Calle Encendida 94.6 y llega a toda la ciudad.", link: "#contacto", color: "#ff5a1f" }]);
+let promos = load("promos", [{ id: uid(), title: "Concurso Calle Encendida", text: "Escucha la emisora y llama para ganar entradas a conciertos.", date: "" }]);
+let songs = [];
+let cur = -1;
+let isAdmin = false;
+
+// ---- Reproductor ----
+let audio = new Audio();
+audio.preload = "metadata";
+audio.volume = 0.8;
+let baseVol = 0.8, autoDJ = false, xfadeSec = 3, played = [], xTimer = null, pendingInc = null, fading = false;
+
+function playSong(i) {
+  if (!songs.length) return toast("Aún no hay canciones cargadas");
+  stopFade();
+  cur = (i + songs.length) % songs.length;
+  const s = songs[cur];
+  audio.src = s.url;
+  audio.volume = baseVol;
+  played.push(cur);
+  audio.play().catch(() => {});
+  updateNow();
+  renderPlaylist();
+}
+function updateNow() {
+  const s = songs[cur];
+  if (!s) return;
+  $("#nowTitle").textContent = s.title;
+  $("#nowArtist").textContent = s.artist;
+  $("#nowLabel").textContent = autoDJ ? "Auto DJ · reproduciendo" : "Reproduciendo";
+  setMedia();
+}
+function setMedia() {
+  if (!("mediaSession" in navigator)) return;
+  const s = songs[cur];
+  if (s && typeof MediaMetadata !== "undefined") {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: s.artist, album: "La Calle Encendida 94.6" });
+  }
+  navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+}
+function pickNext() {
+  const idx = songs.map((_, i) => i).filter(i => i !== cur);
+  if (!idx.length) return cur;
+  let pool = idx.filter(i => !played.includes(i));
+  if (!pool.length) { played = []; pool = idx; }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function stopFade() {
+  if (xTimer) { clearInterval(xTimer); xTimer = null; }
+  if (pendingInc) { pendingInc.pause(); pendingInc = null; }
+  fading = false;
+}
+function startFade(i) {
+  fading = true;
+  const out = audio, inc = new Audio(songs[i].url);
+  inc.preload = "auto";
+  inc.volume = 0;
+  attach(inc);
+  pendingInc = inc;
+  inc.play().catch(() => {});
+  const steps = Math.max(1, Math.round(xfadeSec * 10));
+  let n = 0;
+  xTimer = setInterval(() => {
+    n++;
+    const t = Math.min(1, n / steps);
+    out.volume = baseVol * (1 - t);
+    inc.volume = baseVol * t;
+    if (t >= 1) {
+      clearInterval(xTimer); xTimer = null;
+      out.pause();
+      pendingInc = null;
+      audio = inc;
+      fading = false;
+      cur = i;
+      played.push(i);
+      updateNow();
+      renderPlaylist();
+    }
+  }, 100);
+}
+function togglePlay() {
+  if (cur < 0) return playSong(0);
+  audio.paused ? audio.play().catch(() => {}) : audio.pause();
+}
+function attach(a) {
+  a.onplay = a.onpause = () => {
+    if (a !== audio) return;
+    const playing = !audio.paused;
+    $("#playBtn").textContent = playing ? "❚❚" : "▶";
+    $("#cover").classList.toggle("spin", playing);
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+    renderPlaylist();
+  };
+  a.onended = () => { if (a === audio) playSong(autoDJ ? pickNext() : cur + 1); };
+  a.ontimeupdate = () => {
+    if (a !== audio) return;
+    if (audio.duration) $("#bar").value = audio.currentTime / audio.duration * 100;
+    $("#tcur").textContent = fmt(audio.currentTime);
+    if (autoDJ && !fading && songs.length > 1 && isFinite(audio.duration) && audio.duration - audio.currentTime <= xfadeSec) {
+      startFade(pickNext());
+    }
+  };
+  a.onloadedmetadata = () => { if (a === audio) $("#tdur").textContent = fmt(audio.duration); };
+}
+attach(audio);
+$("#bar").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+$("#vol").oninput = e => { baseVol = +e.target.value; if (!fading) audio.volume = baseVol; };
+$("#playBtn").onclick = togglePlay;
+$("#nextBtn").onclick = () => playSong(cur + 1);
+$("#prevBtn").onclick = () => playSong(cur - 1);
+$("#djBtn").onclick = () => {
+  if (!songs.length) return toast("Sube canciones para activar el Auto DJ");
+  autoDJ = !autoDJ;
+  const b = $("#djBtn");
+  b.textContent = "Auto DJ: " + (autoDJ ? "encendido" : "apagado");
+  b.className = "btn small" + (autoDJ ? "" : " ghost");
+  $("#djInfo").textContent = autoDJ ? "Mezcla aleatoria con fundido de " + xfadeSec + " s" : "";
+  updateNow();
+  if (autoDJ && cur < 0) playSong(pickNext());
+  toast(autoDJ ? "Auto DJ encendido" : "Auto DJ apagado");
+};
+
+function renderPlaylist() {
+  const box = $("#playlist");
+  if (!songs.length) { box.innerHTML = '<div class="empty">Próximamente: la música de la calle.</div>'; return; }
+  box.innerHTML = songs.map((s, i) => `
+    <div class="track ${i === cur ? "on" : ""}" data-i="${i}">
+      <span class="n">${i === cur && !audio.paused ? "♪" : i + 1}</span>
+      <div class="t"><strong>${esc(s.title)}</strong><span class="muted" style="font-size:13px">${esc(s.artist)}</span></div>
+      <span class="d">${s.dur || ""}</span>
+    </div>`).join("");
+  box.querySelectorAll(".track").forEach(el => el.onclick = () => {
+    const i = +el.dataset.i;
+    if (i === cur) togglePlay(); else playSong(i);
+  });
+}
+
+// ---- Canciones (admin) ----
+$("#mp3Input").onchange = e => {
+  const files = [...e.target.files].filter(f => /\.mp3$/i.test(f.name) || f.type === "audio/mpeg");
+  if (!files.length) return toast("Selecciona archivos .mp3");
+  files.forEach(f => {
+    const s = { id: uid(), title: f.name.replace(/\.mp3$/i, ""), artist: "Artista desconocido", url: URL.createObjectURL(f), dur: "", blob: f };
+    songs.push(s);
+    DB.put({ id: s.id, title: s.title, artist: s.artist, dur: "", blob: f }).catch(() => toast("No se pudo guardar en este navegador"));
+    const probe = new Audio();
+    probe.preload = "metadata";
+    probe.src = s.url;
+    probe.onloadedmetadata = () => { s.dur = fmt(probe.duration); DB.put({ id: s.id, title: s.title, artist: s.artist, dur: s.dur, blob: s.blob }).catch(() => {}); renderPlaylist(); renderAdminSongs(); };
+  });
+  e.target.value = "";
+  renderPlaylist();
+  renderAdminSongs();
+  toast(files.length + " canción(es) agregada(s)");
+};
+function renderAdminSongs() {
+  const box = $("#adminSongs");
+  if (!songs.length) { box.innerHTML = '<div class="empty" style="margin-top:14px">No hay canciones subidas.</div>'; return; }
+  box.innerHTML = songs.map((s, i) => `
+    <div class="row">
+      <div class="info"><strong>${esc(s.title)}</strong>
+        <input data-art="${i}" value="${esc(s.artist)}" placeholder="Artista" style="margin:4px 0 0;padding:6px 10px;font-size:13px"></div>
+      <span class="muted" style="font-size:13px">${s.dur}</span>
+      <button class="btn danger small" data-del="${i}">Eliminar</button>
+    </div>`).join("");
+  box.querySelectorAll("[data-art]").forEach(inp => inp.oninput = () => { const s = songs[inp.dataset.art]; s.artist = inp.value; renderPlaylist(); DB.put({ id: s.id, title: s.title, artist: s.artist, dur: s.dur, blob: s.blob }).catch(() => {}); });
+  box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.del;
+    if (i === cur) { audio.pause(); audio.removeAttribute("src"); cur = -1; $("#nowTitle").textContent = "Sin canciones cargadas"; $("#nowArtist").textContent = ""; $("#nowLabel").textContent = "Reproductor"; }
+    else if (i < cur) cur--;
+    DB.del(songs[i].id).catch(() => {});
+    URL.revokeObjectURL(songs[i].url);
+    songs.splice(i, 1);
+    renderPlaylist(); renderAdminSongs();
+  });
+}
+
+// ---- Publicidad ----
+function renderAds() {
+  const pub = $("#adList");
+  pub.innerHTML = ads.length ? ads.map(a => `
+    <div class="ad" style="background:${esc(a.color)}">
+      <div><h3>${esc(a.title)}</h3><p style="margin:0;color:#111">${esc(a.text)}</p></div>
+      ${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">Más información →</a>` : ""}
+    </div>`).join("") : '<div class="empty" style="grid-column:1/-1">Espacio disponible para tu marca.</div>';
+  $("#adAdmin").innerHTML = ads.length ? ads.map(a => `
+    <div class="row"><div class="info"><strong>${esc(a.title)}</strong><span class="muted" style="font-size:13px">${esc(a.text)}</span></div>
+    <button class="btn danger small" data-ad="${a.id}">Quitar</button></div>`).join("") : '<div class="empty">Sin anuncios.</div>';
+  $("#adAdmin").querySelectorAll("[data-ad]").forEach(b => b.onclick = () => {
+    ads = ads.filter(a => a.id !== b.dataset.ad); store("ads", ads); renderAds(); toast("Anuncio eliminado");
+  });
+}
+$("#adForm").onsubmit = e => {
+  e.preventDefault();
+  ads.unshift({ id: uid(), title: $("#aTitle").value.trim(), text: $("#aText").value.trim(), link: $("#aLink").value.trim(), color: $("#aColor").value });
+  store("ads", ads); e.target.reset(); renderAds(); toast("Anuncio publicado");
+};
+
+// ---- Promociones ----
+function renderPromos() {
+  $("#promoList").innerHTML = promos.length ? promos.map(p => `
+    <article class="card promo">
+      <h3>${esc(p.title)}</h3>
+      <p class="muted">${esc(p.text)}</p>
+      ${p.date ? `<div class="date">Válido hasta ${esc(p.date)}</div>` : ""}
+    </article>`).join("") : '<div class="empty" style="grid-column:1/-1">Pronto nuevas promociones.</div>';
+  $("#promoAdmin").innerHTML = promos.length ? promos.map(p => `
+    <div class="row"><div class="info"><strong>${esc(p.title)}</strong><span class="muted" style="font-size:13px">${esc(p.date || "Sin fecha límite")}</span></div>
+    <button class="btn danger small" data-pr="${p.id}">Quitar</button></div>`).join("") : '<div class="empty">Sin promociones.</div>';
+  $("#promoAdmin").querySelectorAll("[data-pr]").forEach(b => b.onclick = () => {
+    promos = promos.filter(p => p.id !== b.dataset.pr); store("promos", promos); renderPromos(); toast("Promoción eliminada");
+  });
+}
+$("#promoForm").onsubmit = e => {
+  e.preventDefault();
+  promos.unshift({ id: uid(), title: $("#pTitle").value.trim(), text: $("#pText").value.trim(), date: $("#pDate").value });
+  store("promos", promos); e.target.reset(); renderPromos(); toast("Promoción creada");
+};
+
+// ---- Contacto ----
+$("#contactForm").onsubmit = e => {
+  e.preventDefault();
+  e.target.reset();
+  toast("¡Gracias! Te responderemos pronto.");
+};
+
+// ---- Login y panel ----
+function setAdmin(on) {
+  isAdmin = on;
+  $("#admin").classList.toggle("show", on);
+  $("#navAdmin").style.display = on ? "inline-block" : "none";
+  $("#authBtn").textContent = on ? "Salir" : "Admin";
+  if (!on) { $("#loginForm").reset(); }
+}
+$("#authBtn").onclick = () => {
+  if (isAdmin) { setAdmin(false); toast("Sesión cerrada"); location.hash = "#inicio"; return; }
+  $("#loginModal").classList.add("show");
+  $("#lErr").textContent = "";
+  setTimeout(() => $("#lUser").focus(), 50);
+};
+$("#lCancel").onclick = () => $("#loginModal").classList.remove("show");
+$("#loginModal").onclick = e => { if (e.target.id === "loginModal") $("#loginModal").classList.remove("show"); };
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const userOk = $("#lUser").value.trim() === ADMIN.user;
+  const passOk = userOk && (await sha256($("#lPass").value)) === ADMIN.passHash;
+  if (passOk) {
+    $("#loginModal").classList.remove("show");
+    setAdmin(true);
+    toast("Bienvenido al panel");
+    location.hash = "#admin";
+  } else {
+    $("#lErr").textContent = "Usuario o contraseña incorrectos";
+    $("#lPass").value = "";
+  }
+};
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + t.dataset.tab));
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#loginModal").classList.remove("show"); });
+
+// ---- Almacenamiento persistente de canciones (IndexedDB) ----
+const DB = (() => {
+  let p = null;
+  const open = () => p || (p = new Promise((res, rej) => {
+    const r = indexedDB.open("cen946", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("songs", { keyPath: "id" });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+  const run = async (mode, fn) => {
+    const db = await open();
+    return new Promise((res, rej) => {
+      const t = db.transaction("songs", mode);
+      const req = fn(t.objectStore("songs"));
+      t.oncomplete = () => res(req ? req.result : undefined);
+      t.onerror = () => rej(t.error);
+    });
+  };
+  return {
+    put: rec => run("readwrite", st => st.put(rec)),
+    del: id => run("readwrite", st => st.delete(id)),
+    all: () => run("readonly", st => st.getAll()),
+  };
+})();
+
+async function loadSongs() {
+  try {
+    const recs = await DB.all();
+    recs.forEach(r => {
+      const s = { id: r.id, title: r.title, artist: r.artist, dur: r.dur || "", blob: r.blob, url: URL.createObjectURL(r.blob) };
+      songs.push(s);
+      if (!s.dur) {
+        const probe = new Audio();
+        probe.preload = "metadata";
+        probe.src = s.url;
+        probe.onloadedmetadata = () => { s.dur = fmt(probe.duration); renderPlaylist(); renderAdminSongs(); };
+      }
+    });
+    renderPlaylist();
+    renderAdminSongs();
+  } catch (e) { /* navegador sin IndexedDB: las canciones solo duran esta sesión */ }
+}
+
+// ---- Controles de pantalla de bloqueo y auriculares ----
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("play", () => audio.play().catch(() => {}));
+  navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+  navigator.mediaSession.setActionHandler("nexttrack", () => playSong(cur + 1));
+  navigator.mediaSession.setActionHandler("previoustrack", () => playSong(cur - 1));
+}
+
+// ---- Inicio ----
+loadSongs();
+renderPlaylist();
+renderAdminSongs();
+renderAds();
+renderPromos();
+</script>
+  <script src="azuracast-config.js"></script>
+  <script src="azuracast-integration.js"></script>
+</body>
+</html>
