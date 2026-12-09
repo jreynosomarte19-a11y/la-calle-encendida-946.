@@ -389,7 +389,7 @@ $("#loginForm").onsubmit = async e => {
     location.hash = "#admin";
   } catch (err) {
     auth = null;
-    $("#lErr").textContent = "Usuario o contraseña incorrectos";
+    $("#lErr").textContent = err.message === "Failed to fetch" ? "No se pudo conectar con el servidor de la radio. Comprueba que la API esté activa." : err.message;
     $("#lPass").value = "";
   }
 };
