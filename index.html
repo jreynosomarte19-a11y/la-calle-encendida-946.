@@ -246,9 +246,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <script>
 // Usa el mismo dominio donde está publicada la web y el proxy Caddy.
 // Así no se envían las credenciales a un dominio de ejemplo.
-const STREAM_URL = "/stream";
-const STATUS_URL = "/status-json.xsl";
-const API_URL    = "/api";
+// Cambia radio.tudominio.com por el dominio real de tu servidor/VPS.
+// GitHub Pages no ejecuta la API ni transmite el audio por sí solo.
+const RADIO_SERVER = "https://radio.tudominio.com";
+const STREAM_URL = RADIO_SERVER + "/stream";
+const STATUS_URL = RADIO_SERVER + "/status-json.xsl";
+const API_URL    = RADIO_SERVER + "/api";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
