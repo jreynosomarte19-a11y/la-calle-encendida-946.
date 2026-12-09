@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<playlist station="La Calle Encendida 94.6">
-  <!-- Añade una entrada por canción. Sube los MP3 a la carpeta music/ y coloca aquí su ruta. -->
-  <track>
-    <title>Ejemplo de canción (reemplazar)</title>
-    <src>music/ejemplo.mp3</src>
-  </track>
-</playlist>
