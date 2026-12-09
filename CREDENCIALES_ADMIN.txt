@@ -1,0 +1,8 @@
+LA CALLE ENCENDIDA 94.6 - ACCESO ADMINISTRADOR
+
+Usuario: admin
+Contraseña: Calle946!Radio#2026_JR
+
+ADVERTENCIA: Este archivo está publicado en un repositorio público. Cualquier persona puede leer estas credenciales e intentar entrar al panel. Cambia la contraseña antes de usar el panel en producción.
+
+NOTA TÉCNICA: Publicar este archivo no configura automáticamente la API. En el servidor, configura PANEL_USER y PANEL_PASSWORD en el archivo privado .env y reinicia el servicio API.
