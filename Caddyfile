@@ -1,8 +1,0 @@
-radio.tudominio.com {
-  # Bloquea el panel de administración de Icecast desde internet
-  @admin path /admin/*
-  respond @admin 403
-
-  # Stream de audio, estado y página de Icecast
-  reverse_proxy icecast:8000
-}
