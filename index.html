@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="La Calle Encendida 94.6 — música, energía y programación en vivo.">
+  <title>La Calle Encendida 94.6 | Radio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><span class="live-dot"></span> LA RADIO QUE ENCIENDE TU DÍA <span class="topline-right">BARAHONA · REPÚBLICA DOMINICANA</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="La Calle Encendida inicio">
+      <span class="brand-mark">94<span>.6</span></span>
+      <span class="brand-copy"><strong>LA CALLE</strong><b>ENCENDIDA</b><small>RADIO · FM</small></span>
+    </a>
+    <nav>
+      <a href="#radio">Escuchar</a><a href="#programacion">Programación</a><a href="#promos">Promociones</a>
+    </nav>
+    <button class="admin-open" id="adminOpen">PANEL ADMIN <span>↗</span></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> SONANDO EN LA CALLE</div>
+        <h1>LA CALLE<br><em>ENCENDIDA</em></h1>
+        <p class="hero-sub">La música que te mueve. La energía que conecta.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#radio">▶ ESCUCHAR AHORA</a>
+          <a class="text-btn" href="#programacion">CONOCE LA PROGRAMACIÓN <span>→</span></a>
+        </div>
+      </div>
+      <div class="hero-stamp"><strong>94.6</strong><span>FM · RD</span></div>
+      <div class="hero-bottom"><span>DE BARAHONA PARA EL MUNDO</span><span>URBANO · BACHATA · MERENGUE · SALSA</span></div>
+    </section>
+
+    <section class="radio-section section-wrap" id="radio">
+      <div class="section-heading">
+        <div><div class="eyebrow orange">ENCIENDE LA RADIO</div><h2>ESTÁS EN <em>LA CALLE.</em></h2></div>
+        <div class="on-air"><span class="live-dot"></span> <b>REPRODUCTOR</b><small>LISTO PARA SONAR</small></div>
+      </div>
+      <div class="player-card">
+        <div class="player-art">
+          <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="art-logo">94<span>.6</span></div><div class="art-label">LA CALLE ENCENDIDA</div>
+        </div>
+        <div class="player-main">
+          <div class="track-status"><span class="live-dot"></span><span id="playState">AUTO DJ EN ESPERA</span><span class="track-format">MP3 PLAYER</span></div>
+          <h3 id="trackTitle">La música comienza aquí</h3>
+          <p id="trackArtist">Carga tus canciones en el panel Auto DJ</p>
+          <div class="progress-row"><span id="currentTime">0:00</span><input type="range" id="seekBar" min="0" max="100" value="0" aria-label="Progreso de canción"><span id="duration">0:00</span></div>
+          <div class="controls">
+            <button class="control secondary" id="shuffleBtn" title="Aleatorio" aria-label="Aleatorio">🔀</button>
+            <button class="control" id="prevBtn" title="Anterior" aria-label="Anterior">|◀</button>
+            <button class="play-btn" id="playBtn" aria-label="Reproducir">▶</button>
+            <button class="control" id="nextBtn" title="Siguiente" aria-label="Siguiente">▶|</button>
+            <button class="control secondary" id="repeatBtn" title="Repetir" aria-label="Repetir">↻</button>
+          </div>
+          <div class="player-footer"><span>VOLUMEN</span><input type="range" id="volumeBar" min="0" max="1" step=".01" value=".8" aria-label="Volumen"><span id="queueCount">0 CANCIONES EN COLA</span></div>
+        </div>
+      </div>
+      <audio id="audioPlayer" preload="metadata"></audio>
+      <div class="autodj-strip"><div><span class="autodj-icon">♫</span><strong>AUTO DJ ACTIVADO</strong><small>Reproducción continua de tu lista musical</small></div><button class="outline-btn" id="openAdmin2">GESTIONAR MÚSICA ↗</button></div>
+    </section>
+
+    <section class="schedule-section" id="programacion">
+      <div class="section-wrap">
+        <div class="section-heading"><div><div class="eyebrow orange">SIEMPRE EN SINTONÍA</div><h2>PROGRAMACIÓN <em>DESTACADA</em></h2></div><p class="heading-note">Ritmo, noticias y entretenimiento<br>durante todo el día.</p></div>
+        <div class="schedule-grid">
+          <article class="schedule-card featured"><span class="schedule-number">01</span><span class="schedule-time">06:00 AM — 10:00 AM</span><h3>DESPIERTA<br>ENCENDIDO</h3><p>Arranca tu mañana con la mejor selección musical.</p><span class="schedule-tag">MÚSICA · ENERGÍA</span></article>
+          <article class="schedule-card"><span class="schedule-number">02</span><span class="schedule-time">10:00 AM — 2:00 PM</span><h3>LA CALLE<br>SUENA</h3><p>Los éxitos que están sonando en todas partes.</p><span class="schedule-tag">URBANO · DEMBOW</span></article>
+          <article class="schedule-card"><span class="schedule-number">03</span><span class="schedule-time">02:00 PM — 06:00 PM</span><h3>TARDE<br>DE ÉXITOS</h3><p>Bachata, merengue, salsa y tus favoritos.</p><span class="schedule-tag">MIX MUSICAL</span></article>
+          <article class="schedule-card"><span class="schedule-number">04</span><span class="schedule-time">06:00 PM — 12:00 AM</span><h3>NOCHES<br>ENCENDIDAS</h3><p>La vibra perfecta para cerrar el día.</p><span class="schedule-tag">ROMÁNTICAS · MIX</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-section section-wrap" id="promos">
+      <div class="promo-copy"><div class="eyebrow orange">TU MARCA EN LA RADIO</div><h2>HAZ QUE<br>TE <em>ESCUCHEN.</em></h2><p>Promociona tu negocio, evento o proyecto con La Calle Encendida 94.6.</p><a class="primary-btn" id="whatsappLink" href="https://wa.me/" target="_blank" rel="noopener">ANÚNCIATE AQUÍ ↗</a></div>
+      <div class="promo-visual"><div class="promo-circle">TU<br>MARCA<br><b>AQUÍ</b></div><span class="promo-caption">PUBLICIDAD · PROMOCIONES · EVENTOS</span></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">LA CALLE <b>ENCENDIDA</b> <span>94.6</span></a><p>La música que te mueve. La energía que conecta.</p><small>© <span id="year"></span> La Calle Encendida 94.6 · República Dominicana</small></footer>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close" id="adminClose" aria-label="Cerrar">×</button>
+      <div class="eyebrow orange">CONTROL DE EMISORA</div><h2 id="adminTitle">PANEL <em>AUTO DJ</em></h2>
+      <div id="loginView">
+        <p class="admin-intro">Acceso de demostración para administrar la lista musical en este navegador.</p>
+        <label>USUARIO<input id="adminUser" type="text" autocomplete="username" placeholder="admin"></label>
+        <label>CONTRASEÑA<input id="adminPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+        <button class="primary-btn full-btn" id="loginBtn">ENTRAR AL PANEL</button><p class="login-hint">Demo inicial: admin / Calle946!</p><p class="error-msg" id="loginError" role="alert"></p>
+      </div>
+      <div id="dashboardView" hidden>
+        <div class="admin-tabs"><button class="tab active" data-tab="musicTab">BIBLIOTECA MP3</button><button class="tab" data-tab="settingsTab">AJUSTES</button></div>
+        <div id="musicTab" class="tab-panel">
+          <div class="upload-box"><div class="upload-icon">＋</div><div><b>AÑADIR CANCIONES</b><small>Selecciona uno o varios archivos MP3 desde tu dispositivo.</small></div><label class="file-btn">SELECCIONAR MP3<input id="mp3Files" type="file" accept="audio/mpeg,audio/mp3,audio/*" multiple></label></div>
+          <div class="admin-actions"><button class="outline-btn" id="startAutoDj">▶ INICIAR AUTO DJ</button><button class="danger-btn" id="clearPlaylist">VACIAR LISTA</button></div>
+          <div class="queue-head"><b>LISTA MUSICAL</b><span id="adminTrackCount">0 canciones</span></div><ol id="adminPlaylist" class="admin-playlist"><li class="empty-list">Todavía no has añadido canciones.</li></ol>
+          <p class="storage-note">Las canciones se reproducen desde el dispositivo donde se cargan. No se suben a internet ni se comparten con otros oyentes.</p>
+        </div>
+        <div id="settingsTab" class="tab-panel" hidden>
+          <label>ENLACE DE WHATSAPP<input id="whatsappInput" type="url" placeholder="https://wa.me/1809..."></label>
+          <label>NOMBRE DE LA EMISORA<input id="stationNameInput" type="text" value="La Calle Encendida 94.6"></label>
+          <button class="primary-btn full-btn" id="saveSettings">GUARDAR AJUSTES</button>
+          <p class="storage-note">Estos ajustes se guardan localmente en este navegador. Para publicar contenido y controlar la radio desde cualquier lugar se necesita un servidor y una base de datos.</p>
+        </div>
+        <button class="logout-btn" id="logoutBtn">CERRAR SESIÓN</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

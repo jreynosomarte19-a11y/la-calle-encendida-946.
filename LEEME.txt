@@ -1,0 +1,45 @@
+LA CALLE ENCENDIDA 94.6 — WEB + AUTO DJ
+=======================================
+
+ARCHIVOS
+- index.html: estructura de la página.
+- styles.css: diseño adaptable a móvil y computadora.
+- app.js: reproductor Auto DJ, panel de administración y controles.
+- playlist.xml: lista de canciones que puede cargar el reproductor.
+- music/: carpeta para tus archivos MP3 (crea esta carpeta al subir canciones).
+
+PROBAR EN TU COMPUTADORA
+1. Descomprime el ZIP.
+2. Abre la carpeta en Visual Studio Code.
+3. Ejecuta index.html usando una extensión de servidor local (por ejemplo, Live Server).
+   También puedes usar Python: python -m http.server 8000
+4. Abre http://localhost:8000
+
+AUTO DJ
+- Añade varios MP3 desde Panel Admin > Biblioteca MP3.
+- El reproductor pasa automáticamente a la siguiente canción al terminar.
+- Puedes usar anterior, siguiente, aleatorio, repetir, volumen y barra de progreso.
+- Para una lista fija alojada en el sitio, sube tus MP3 dentro de music/ y edita playlist.xml.
+- Las rutas de playlist.xml deben ser accesibles desde el navegador.
+
+ACCESO DEMO AL PANEL
+Usuario: admin
+Contraseña: Calle946!
+
+LIMITACIONES IMPORTANTES
+- Este proyecto es una web estática. El panel demo no es un sistema de autenticación seguro.
+- Las canciones seleccionadas desde el panel se reproducen solo en ese navegador/dispositivo.
+- El navegador no transmite automáticamente el audio a todos los oyentes ni funciona como servidor 24/7.
+- Para una emisora real 24/7 se necesita un servidor de streaming (por ejemplo, Icecast o SHOUTcast), un Auto DJ de servidor y una URL pública de audio. Luego se conecta el reproductor web a esa URL.
+- No publiques archivos musicales si no tienes los derechos o autorización correspondientes.
+- Los cambios del panel se guardan localmente en el navegador; no existe base de datos ni sincronización multiusuario.
+
+PERSONALIZACIÓN
+Edita playlist.xml para indicar título y ruta de cada canción.
+Ejemplo:
+<track>
+  <title>Nombre de la canción</title>
+  <src>music/mi-cancion.mp3</src>
+</track>
+
+Para publicar en GitHub Pages, sube index.html, styles.css, app.js, playlist.xml y la carpeta music/ al repositorio.
