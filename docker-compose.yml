@@ -1,0 +1,40 @@
+services:
+  icecast:
+    image: moul/icecast:latest
+    restart: always
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${SOURCE_PASSWORD}
+      ICECAST_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ICECAST_RELAY_PASSWORD: ${RELAY_PASSWORD}
+      ICECAST_HOSTNAME: radio.tudominio.com
+      ICECAST_MAX_CLIENTS: 500
+    # Sin "ports": solo Caddy lo expone, con HTTPS
+
+  liquidsoap:
+    image: savonet/liquidsoap:v2.2.5
+    restart: always
+    depends_on:
+      - icecast
+    environment:
+      ICECAST_SOURCE_PASSWORD: ${SOURCE_PASSWORD}
+    volumes:
+      - ./radio.liq:/radio.liq:ro
+      - ./music:/music:ro
+    command: ["/radio.liq"]
+
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - icecast
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Calle Encendida 94.6</title>
+<style>
+:root{--bg:#0d0d10;--panel:#17171c;--panel2:#1f1f26;--line:#2a2a33;--text:#f2f2f5;--muted:#9a9aa8;--fire:#ff5a1f;--fire2:#ffb000;--danger:#e74c3c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--fire2)}
+h1,h2,h3{margin:0 0 .5em;line-height:1.2}
+h2{font-size:26px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--fire);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:20;background:rgba(13,13,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text);white-space:nowrap}
+.badge{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#111;font-weight:900;padding:6px 9px;border-radius:8px;font-size:15px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav a.link{color:var(--muted);text-decoration:none;padding:6px 10px;font-size:14px;border-radius:8px}
+nav a.link:hover{color:var(--text);background:var(--panel)}
+.btn{background:linear-gradient(135deg,var(--fire),var(--fire2));color:#111;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.round{width:72px;height:72px;padding:0;border-radius:50%;font-size:26px;display:grid;place-items:center}
+input,textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;margin:4px 0 12px}
+input:focus,textarea:focus{outline:2px solid var(--fire);border-color:transparent}
+label{font-size:13px;color:var(--muted);display:block}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 400px at 80% -10%,rgba(255,90,31,.25),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--fire);box-shadow:0 0 0 0 rgba(255,90,31,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,31,.7)}70%{box-shadow:0 0 0 12px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center}
+.cover{aspect-ratio:1/1;max-width:240px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--bg) 0 22%,var(--fire) 23% 26%,var(--panel2) 27% 60%,#000 61%);display:grid;place-items:center;font-weight:900;font-size:44px;border:6px solid var(--panel2)}
+.cover.spin{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now strong{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:26px}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin:6px 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.promo{border-top:3px solid var(--fire)}
+.ad{border-radius:16px;padding:26px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:#111;font-weight:600}
+.ad h3{font-size:22px;color:#111}
+.ad a{color:#111;font-weight:800;text-decoration:underline}
+.sched td{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sched td:first-child{color:var(--fire2);font-weight:700;white-space:nowrap;width:130px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}nav a.link{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><span class="badge">94.6</span> La Calle Encendida</a>
+    <nav>
+      <a class="link" href="#programa">Programación</a>
+      <a class="link" href="#promociones">Promociones</a>
+      <a class="link" href="#publicidad">Publicidad</a>
+      <a class="link" href="#contacto">Contacto</a>
+      <a class="btn small ghost" href="tel:+18492501611">📞 849-250-1611</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div id="inicio" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="live"><span class="dot on" id="liveDot"></span> <span id="liveText">EN VIVO · 94.6 FM</span></div>
+      <h1>La calle <span>encendida</span> con la mejor música</h1>
+      <p class="muted" style="font-size:18px">Música las 24 horas, noticias de la calle, promociones y los mejores artistas de la semana.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn" href="#contacto">Anunciar</a>
+        <a class="btn ghost" href="tel:+18492501611">📞 Pide tu música: 849-250-1611</a>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="cover" id="cover">94.6</div>
+      <div class="now">
+        <span class="eyebrow">Ahora suena</span>
+        <strong id="nowTitle">Conectando con la emisora…</strong>
+      </div>
+      <div class="status" id="status"></div>
+      <button class="btn round" id="playBtn" aria-label="Escuchar">▶</button>
+      <p class="muted" style="font-size:12px;margin-top:14px">La música sigue sonando aunque cierres esta página.</p>
+    </div>
+  </div>
+</div>
+
+<section id="programa">
+  <div class="wrap">
+    <div class="eyebrow">Programación</div>
+    <h2>Horario semanal</h2>
+    <div class="card" style="max-width:640px">
+      <table class="sched" style="width:100%;border-collapse:collapse">
+        <tr><td>06:00 – 10:00</td><td>Despierta la calle</td></tr>
+        <tr><td>10:00 – 14:00</td><td>Mediodía encendido</td></tr>
+        <tr><td>14:00 – 18:00</td><td>Ritmo urbano</td></tr>
+        <tr><td>18:00 – 22:00</td><td>Tarde de hits</td></tr>
+        <tr><td>22:00 – 02:00</td><td>Noche en la calle</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="promociones">
+  <div class="wrap">
+    <div class="eyebrow">Promociones</div>
+    <h2>Concursos y ofertas</h2>
+    <div class="grid g3">
+      <article class="card promo">
+        <h3>Concurso Calle Encendida</h3>
+        <p class="muted">Escucha la emisora y llama para ganar entradas a conciertos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="publicidad">
+  <div class="wrap">
+    <div class="eyebrow">Publicidad</div>
+    <h2>Anuncia con nosotros</h2>
+    <p class="muted">Llega a oyentes cada día en 94.6 FM.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="ad" style="background:#ff5a1f">
+        <div><h3>Tu marca aquí</h3><p style="margin:0">Anuncia en La Calle Encendida 94.6.</p></div>
+        <a href="#contacto">Más información →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap grid g2">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h2>Escríbenos</h2>
+      <p class="muted">Para publicidad, promociones, dedicatorias o invitados al programa.</p>
+      <p style="font-size:20px;font-weight:800;margin-top:16px">📞 Pide tu música: <a href="tel:+18492501611">849-250-1611</a></p>
+    </div>
+    <form class="card" id="contactForm">
+      <label>Nombre</label><input required id="cName">
+      <label>Correo</label><input type="email" required id="cMail">
+      <label>Mensaje</label><textarea rows="4" required id="cMsg"></textarea>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> La Calle Encendida 94.6 FM · Todos los derechos reservados</div>
+</footer>
+
+<audio id="radio" preload="none"></audio>
+
+<script>
+// ===== CONFIGURACIÓN: cambia solo estas dos líneas por tu dominio =====
+const STREAM_URL = "https://radio.tudominio.com/stream";
+const STATUS_URL = "https://radio.tudominio.com/status-json.xsl";
+// ======================================================================
+
+const $ = s => document.querySelector(s);
+const audio = $("#radio");
+const btn = $("#playBtn");
+let playing = false;
+
+$("#year").textContent = new Date().getFullYear();
+
+function setPlaying(on) {
+  playing = on;
+  btn.textContent = on ? "❚❚" : "▶";
+  btn.setAttribute("aria-label", on ? "Pausar" : "Escuchar");
+  $("#cover").classList.toggle("spin", on);
+  $("#liveDot").classList.toggle("on", on);
+}
+
+// Al dar play se conecta al stream en vivo. Al pausar se desconecta,
+// así que al volver a escuchar siempre suena el momento actual, no un audio atrasado.
+btn.onclick = () => {
+  if (playing) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    setPlaying(false);
+    $("#status").textContent = "Pausado. Pulsa ▶ para volver al directo.";
+  } else {
+    audio.src = STREAM_URL;
+    audio.play()
+      .then(() => { setPlaying(true); $("#status").textContent = ""; })
+      .catch(() => { $("#status").textContent = "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo."; });
+  }
+};
+
+audio.onerror = () => {
+  if (playing) {
+    setPlaying(false);
+    $("#status").textContent = "Se perdió la conexión con la emisora. Pulsa ▶ para reconectar.";
+  }
+};
+
+// Controles de la pantalla de bloqueo y auriculares
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({ title: "La Calle Encendida 94.6", artist: "En vivo", album: "Auto DJ 24 horas" });
+  navigator.mediaSession.setActionHandler("play", () => { if (!playing) btn.click(); });
+  navigator.mediaSession.setActionHandler("pause", () => { if (playing) btn.click(); });
+}
+
+// Muestra la canción que suena en el servidor (se actualiza cada 15 segundos)
+async function nowPlaying() {
+  try {
+    const r = await fetch(STATUS_URL, { cache: "no-store" });
+    const j = await r.json();
+    let src = j.icestats.source;
+    if (!Array.isArray(src)) src = [src];
+    const s = src.find(x => x.listenurl && x.listenurl.endsWith("/stream")) || src[0];
+    if (s && s.title) {
+      $("#nowTitle").textContent = s.title;
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: "La Calle Encendida 94.6", album: "En vivo" });
+      }
+    } else {
+      $("#nowTitle").textContent = "La Calle Encendida 94.6";
+    }
+  } catch (e) {
+    $("#nowTitle").textContent = "La Calle Encendida 94.6";
+  }
+}
+nowPlaying();
+setInterval(nowPlaying, 15000);
+
+$("#contactForm").onsubmit = e => {
+  e.preventDefault();
+  e.target.reset();
+  alert("¡Gracias! Te responderemos pronto.");
+};
+</script>
+</body>
+</html>
