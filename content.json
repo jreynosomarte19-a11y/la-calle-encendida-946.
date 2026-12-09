@@ -1,0 +1,8 @@
+{
+  "ads": [
+    {"id": "ad1", "title": "Tu marca aquí", "text": "Anuncia en La Calle Encendida 94.6 y llega a toda la ciudad.", "link": "#contacto", "color": "#ff5a1f"}
+  ],
+  "promos": [
+    {"id": "pr1", "title": "Concurso Calle Encendida", "text": "Escucha la emisora y llama para ganar entradas a conciertos.", "date": ""}
+  ]
+}
