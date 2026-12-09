@@ -69,7 +69,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _auth(self):
         header = self.headers.get("Authorization", "")
-        if not PANEL_PASSWORD or not header.startswith("Basic "):
+        if not PANEL_PASSWORD:
+            self._send(503, {"error": "El administrador aún no está configurado en el servidor (PANEL_PASSWORD)."})
+            return False
+        if not header.startswith("Basic "):
             self._send(401, {"error": "No autorizado"})
             return False
         try:
