@@ -244,11 +244,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <audio id="radio" preload="none"></audio>
 
 <script>
-// ===== CONFIGURACIÓN: cambia solo estas líneas por tu dominio =====
-const STREAM_URL = "https://radio.tudominio.com/stream";
-const STATUS_URL = "https://radio.tudominio.com/status-json.xsl";
-const API_URL    = "https://radio.tudominio.com/api";
-// ==================================================================
+// Usa el mismo dominio donde está publicada la web y el proxy Caddy.
+// Así no se envían las credenciales a un dominio de ejemplo.
+const STREAM_URL = "/stream";
+const STATUS_URL = "/status-json.xsl";
+const API_URL    = "/api";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
