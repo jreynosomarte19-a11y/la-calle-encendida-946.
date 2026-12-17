@@ -20,5 +20,7 @@ Sube MP3 desde el panel Admin. El Auto DJ los reproduce en orden y mantiene la t
 ## Publicar la página
 En GitHub: Settings → Pages → Deploy from a branch → main → /(root).
 
-## Seguridad pendiente
-El servicio de subida incluido es una base funcional sin autenticación propia. Antes de exponerlo en Internet, protégelo con autenticación/token, HTTPS y límites de uso. No publiques contraseñas ni claves en el repositorio.
+## Acceso y seguridad
+Usuario del panel web: `admin`.
+Contraseña inicial: `CalleEncendida946!` (cámbiala después de instalar).
+La instalación genera una clave aleatoria para subir MP3 y la muestra una sola vez al final; cópiala y pégala en el campo “Clave de subida” del panel. No la publiques. La subida exige esa clave y el stream usa HTTPS después de configurar Certbot.

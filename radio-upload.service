@@ -6,6 +6,7 @@ Type=simple
 User=radio
 Group=radio
 Environment=MUSICA_DIR=/srv/radio/musica
+EnvironmentFile=/etc/radio/upload.env
 ExecStart=/usr/bin/python3 /opt/radio/subida.py
 Restart=always
 [Install]
