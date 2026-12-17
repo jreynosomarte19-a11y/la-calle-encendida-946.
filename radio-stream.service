@@ -1,0 +1,13 @@
+[Unit]
+Description=La Calle Encendida 94.6 Auto DJ
+After=network-online.target icecast2.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=radio
+Group=radio
+ExecStart=/opt/radio/stream.sh
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

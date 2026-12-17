@@ -1,0 +1,12 @@
+[Unit]
+Description=La Calle Encendida MP3 upload
+After=network.target
+[Service]
+Type=simple
+User=radio
+Group=radio
+Environment=MUSICA_DIR=/srv/radio/musica
+ExecStart=/usr/bin/python3 /opt/radio/subida.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
